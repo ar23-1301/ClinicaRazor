@@ -1,0 +1,230 @@
+﻿
+:root {
+    --brand-50: #f0fdfa;
+    --brand-100: #ccfbf1;
+    --brand-500: #14b8a6;
+    --brand-600: #0d9488;
+    --brand-700: #0f766e;
+    --brand-800: #115e59;
+    --brand-900: #134e4a;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #f8fafc;
+    color: #334155;
+}
+
+/* Brand color helpers (Bootstrap doesn't ship this teal brand palette) */
+.bg-brand-50 {
+    background-color: var(--brand-50) !important;
+}
+
+.bg-brand-100 {
+    background-color: var(--brand-100) !important;
+}
+
+.bg-brand-600 {
+    background-color: var(--brand-600) !important;
+}
+
+.bg-brand-700 {
+    background-color: var(--brand-700) !important;
+}
+
+.text-brand-600 {
+    color: var(--brand-600) !important;
+}
+
+.text-brand-700 {
+    color: var(--brand-700) !important;
+}
+
+.text-brand-800 {
+    color: var(--brand-800) !important;
+}
+
+.border-brand-600 {
+    border-color: var(--brand-600) !important;
+}
+
+.border-brand-100 {
+    border-color: var(--brand-100) !important;
+}
+
+.btn-brand {
+    background-color: var(--brand-600);
+    border-color: var(--brand-600);
+    color: #fff;
+}
+
+    .btn-brand:hover {
+        background-color: var(--brand-700);
+        border-color: var(--brand-700);
+        color: #fff;
+    }
+
+.btn-outline-brand {
+    color: var(--brand-700);
+    border-color: var(--brand-100);
+    background-color: #fff;
+}
+
+    .btn-outline-brand:hover {
+        background-color: #f8fafc;
+    }
+
+.gradient-hero {
+    background: linear-gradient(to bottom, var(--brand-50), #fff, transparent);
+}
+
+.gradient-brand-card {
+    background: linear-gradient(135deg, var(--brand-600), var(--brand-800));
+}
+
+/* Transición de desvanecimiento suave para las vistas de la SPA */
+.spa-view {
+    transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
+}
+
+    .spa-view.hidden {
+        display: none;
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+.icon-tile {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-link-tab {
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem 0.75rem 0 0;
+    border-bottom: 2px solid transparent;
+    color: #475569;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    transition: all 0.2s ease-in-out;
+}
+
+    .nav-link-tab:hover {
+        background-color: #f1f5f9;
+        color: var(--brand-600);
+    }
+
+    .nav-link-tab.active {
+        font-weight: 600;
+        border-bottom-color: var(--brand-600);
+        background-color: var(--brand-100);
+        color: var(--brand-800);
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .nav-link-tab.tab-reservas {
+        font-weight: 700;
+        margin-left: 0.75rem;
+        padding: 0.75rem 1.25rem;
+        background-color: rgba(245, 158, 11, 0.1);
+        color: #b45309;
+    }
+
+        .nav-link-tab.tab-reservas:hover {
+            background-color: rgba(245, 158, 11, 0.2);
+            color: #92400e;
+        }
+
+        .nav-link-tab.tab-reservas.active {
+            border-bottom-color: #d97706;
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+.hover-card {
+    transition: all 0.3s ease;
+}
+
+    .hover-card:hover {
+        background-color: var(--brand-50);
+        transform: translateY(-4px);
+    }
+
+        .hover-card:hover .icon-tile {
+            background-color: var(--brand-600) !important;
+            color: #fff !important;
+        }
+
+.service-link {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--brand-600);
+    text-decoration: none;
+}
+
+    .service-link:hover {
+        color: var(--brand-700);
+    }
+
+#toast {
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    z-index: 1080;
+    transform: translateY(5rem);
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+    #toast.show-toast {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+.check-bullet {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background-color: var(--brand-100);
+    color: var(--brand-600);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.star-rating {
+    color: #f59e0b;
+}
+
+.opacity-40-disabled {
+    opacity: 0.4;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.avatar-circle {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: var(--brand-100);
+    color: var(--brand-700);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+

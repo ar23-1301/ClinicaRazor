@@ -1,0 +1,443 @@
+﻿@page "/"
+
+<head>
+    <PageTitle>Clínica Bienestar - Portal de Salud Integrado</PageTitle>
+        <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+        <link href="css/site.css" rel="stylesheet">
+
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Notificación Toast Dinámica -->
+    <div id="toast">
+        <div id="toast-box" class="bg-success text-white px-4 py-3 rounded-3 shadow-lg d-flex align-items-center gap-3">
+            <i class="bi bi-check-circle-fill fs-4"></i>
+            <span id="toast-message" class="fw-medium">¡Operación realizada con éxito!</span>
+        </div>
+    </div>
+
+
+
+    <!-- ÁREA DE CONTENIDO SPA DINÁMICO -->
+    <main class="flex-grow-1">
+
+        <!-- VISTA 1: INICIO (HOME) -->
+        <section id="view-inicio" class="spa-view gradient-hero py-5 py-lg-6">
+            <div class="container-xl px-4 py-4">
+                <div class="row gx-5 gy-4 align-items-center">
+                    <div class="col-lg-7 text-center text-lg-start">
+                        <span class="d-inline-flex align-items-center gap-2 bg-brand-100 text-brand-800 px-3 py-2 rounded-pill small fw-semibold text-uppercase">
+                            <span class="bg-brand-600 rounded-circle" style="width: 0.5rem; height: 0.5rem;"></span>
+                            Bienvenido al futuro de tu cuidado médico
+                        </span>
+                        <h1 class="display-4 fw-bold text-dark mt-3 lh-1">
+                            Tu salud y la de tu familia en las <span class="text-brand-600">mejores manos</span>
+                        </h1>
+                        <p class="fs-5 text-secondary mt-3 mx-auto mx-lg-0" style="max-width: 40rem;">
+                            Descubre una experiencia médica centrada en ti. Agenda citas en tiempo real, administra tu expediente clínico digitalizado y recibe atención premium sin salir de casa.
+                        </p>
+                        <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3 mt-4">
+                            <NavLink href="/Citas" class="btn btn-brand fw-semibold px-4 py-3 rounded-3 shadow">
+                                Agendar Cita Online
+                            </NavLink>
+                            <NavLink href="/Especialidades" class="btn btn-outline-brand fw-semibold px-4 py-3 rounded-3">
+                                Ver Especialidades
+                            </NavLink>
+                        </div>
+                    </div>
+
+                    <!-- Medical Illustration -->
+                    <div class="col-lg-5 d-flex justify-content-center">
+                        <div class="position-relative w-100 bg-white p-4 rounded-4 shadow-lg border" style="max-width: 26rem;">
+                            <svg viewBox="0 0 400 400" class="w-100 h-auto">
+                                <defs>
+                                    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#0d9488" />
+                                        <stop offset="100%" stop-color="#115e59" />
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="200" cy="200" r="150" fill="#f0fdfa" />
+                                <path d="M200 130 C225 130, 245 150, 245 175 C245 200, 225 220, 200 220 C175 220, 155 200, 155 175 C155 150, 175 130, 200 130 Z" fill="url(#blueGrad)" />
+                                <path d="M120 320 C120 260, 150 240, 200 240 C250 240, 280 260, 280 320" fill="url(#blueGrad)" opacity="0.8" />
+                                <rect x="190" y="70" width="20" height="50" rx="10" fill="#0d9488" />
+                                <rect x="175" y="85" width="50" height="20" rx="10" fill="#0d9488" />
+                                <path d="M80 200 L120 200 L130 170 L145 230 L160 185 L170 205 L180 200 L220 200" stroke="#0d9488" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.4" />
+                            </svg>
+                            <div class="position-absolute bottom-0 start-0 end-0 m-4 bg-white p-3 rounded-3 border shadow d-flex align-items-center gap-3">
+                                <div class="bg-success rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="width: 2.5rem; height: 2.5rem;">SPA</div>
+                                <div>
+                                    <p class="small fw-bold text-dark mb-0">Sistema Reactivo</p>
+                                    <p class="text-muted mb-0" style="font-size: 0.75rem;">Transiciones instantáneas sin recargas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Highlights Card -->
+                <div class="row g-4 mt-5">
+                    <div class="col-md-4">
+                        <div class="bg-white p-4 rounded-4 border shadow-sm d-flex gap-3 h-100">
+                            <div class="icon-tile bg-brand-50 text-brand-600 flex-shrink-0">🚀</div>
+                            <div>
+                                <h3 class="fw-bold text-dark mb-1 fs-6">Citas Inmediatas</h3>
+                                <p class="text-secondary small mb-0">Verifica tu usuario y reserva tu cupo médico en menos de un minuto de manera interactiva.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="bg-white p-4 rounded-4 border shadow-sm d-flex gap-3 h-100">
+                            <div class="icon-tile bg-brand-50 text-brand-600 flex-shrink-0">💾</div>
+                            <div>
+                                <h3 class="fw-bold text-dark mb-1 fs-6">Sin pérdida de datos</h3>
+                                <p class="text-secondary small mb-0">Cambia de sección libremente; la SPA mantiene tu sesión y tus datos clínicos vivos en segundo plano.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="bg-white p-4 rounded-4 border shadow-sm d-flex gap-3 h-100">
+                            <div class="icon-tile bg-brand-50 text-brand-600 flex-shrink-0">🔐</div>
+                            <div>
+                                <h3 class="fw-bold text-dark mb-1 fs-6">Expediente Seguro</h3>
+                                <p class="text-secondary small mb-0">Identificación protegida mediante ID único para evitar duplicados en el registro médico.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       
+    </main>
+
+    <!-- FOOTER ESTÁTICO -->
+    <footer class="bg-dark text-light pt-5 pb-4 border-top border-secondary">
+        <div class="container-xl px-4">
+            <div class="row g-5 mb-5">
+                <div class="col-md-3">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <div class="bg-brand-600 rounded-3 d-flex align-items-center justify-content-center text-white" style="width: 2rem; height: 2rem;">
+                            <i class="bi bi-heart-pulse-fill"></i>
+                        </div>
+                        <span class="fs-6 fw-bold text-white">Clínica Bienestar</span>
+                    </div>
+                    <p class="small text-secondary">Tu bienestar integral es nuestro compromiso constante. Servicios de salud de la máxima confianza con enrutamiento reactivo en tiempo real.</p>
+                </div>
+
+                <div class="col-md-3">
+                    <h4 class="text-white fw-semibold mb-3 fs-6">Navegación</h4>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><button onclick="navigateTo('inicio')" class="btn btn-link text-secondary p-0 text-decoration-none">Inicio</button></li>
+                        <li><button onclick="navigateTo('servicios')" class="btn btn-link text-secondary p-0 text-decoration-none">Especialidades</button></li>
+                        <li><button onclick="navigateTo('nosotros')" class="btn btn-link text-secondary p-0 text-decoration-none">Nosotros</button></li>
+                        <li><button onclick="navigateTo('reservas')" class="btn btn-link fw-bold p-0 text-decoration-none" style="color: var(--brand-500);">Portal de Reservas</button></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3">
+                    <h4 class="text-white fw-semibold mb-3 fs-6">Contacto</h4>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li>📍 Av. Salud y Progreso #104</li>
+                        <li>📞 +506 2200-8888</li>
+                        <li>✉️ contacto@clinicabienestar.com</li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3">
+                    <h4 class="text-white fw-semibold mb-3 fs-6">Horarios</h4>
+                    <p class="small mb-1">Lunes a Viernes: 7:00 AM - 8:00 PM</p>
+                    <p class="small mb-0">Sábados: 8:00 AM - 4:00 PM</p>
+                </div>
+            </div>
+
+            <div class="border-top border-secondary pt-4 d-flex flex-column flex-sm-row align-items-center justify-content-between" style="font-size: 0.75rem;">
+                <p class="mb-0">&copy; 2026 Clínica Bienestar. Todos los derechos reservados. Aplicación Single-Page Activa.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS (Popper included) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- LOGIC SYSTEM & SPA ROUTER -->
+    <script>
+        // --- 1. CONFIGURACIÓN DEL ENRUTADOR SPA ---
+        const views = ['inicio', 'servicios', 'reservas', 'nosotros', 'testimonios'];
+
+        function navigateTo(targetViewId) {
+        // Validar que la vista exista
+        if (!views.includes(targetViewId)) return;
+
+        // Ocultar todas las vistas y remover clases activas de la navegación
+        views.forEach(viewId => {
+        const viewEl = document.getElementById(`view-${viewId}`);
+        if (viewEl) viewEl.classList.add('hidden');
+
+        const navLink = document.getElementById(`nav-${viewId}`);
+        if (navLink) {
+        navLink.classList.remove('active');
+        }
+        });
+
+        // Mostrar la vista objetivo
+        const targetViewEl = document.getElementById(`view-${targetViewId}`);
+        if (targetViewEl) {
+        targetViewEl.classList.remove('hidden');
+        }
+
+        // Aplicar estilo de pestaña activa PERSISTENTE
+        const activeNavLink = document.getElementById(`nav-${targetViewId}`);
+        if (activeNavLink) {
+        activeNavLink.classList.add('active');
+        }
+
+        // Enviar scroll arriba sutilmente
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+
+        // --- 2. BASE DE DATOS Y ENTORNO DE RESERVAS (PRESERVADO EN MEMORIA) ---
+        let patientsDb = [
+        { id: "12345", fullname: "Juan Pérez", email: "juan@correo.com", phone: "8888-1111" },
+        { id: "67890", fullname: "María Gómez", email: "maria@correo.com", phone: "8888-2222" }
+        ];
+
+        let appointments = [];
+        let currentActivePatient = null;
+        let tempVerificationId = "";
+
+        // Elementos del DOM del flujo de reservas
+        const searchInput = document.getElementById('patient-search-id');
+        const stepVerification = document.getElementById('step-verification');
+        const stepBooking = document.getElementById('step-booking');
+
+        const loadedPatientName = document.getElementById('loaded-patient-name');
+        const loadedPatientId = document.getElementById('loaded-patient-id');
+
+        const newPatientFields = document.getElementById('new-patient-registration-fields');
+        const appointmentDetailsBlock = document.getElementById('appointment-details-block');
+
+        const formAppointment = document.getElementById('appointment-form');
+        const listContainer = document.getElementById('appointments-list');
+        const emptyState = document.getElementById('empty-state');
+        const countBadge = document.getElementById('appointment-count');
+        const directoryContainer = document.getElementById('patient-directory');
+
+        const toast = document.getElementById('toast');
+        const toastBox = document.getElementById('toast-box');
+        const toastMessage = document.getElementById('toast-message');
+
+        // Inicializar fecha mínima
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+
+        // Renderizado del Directorio de Pacientes de prueba
+        function renderPatientDirectory() {
+        directoryContainer.innerHTML = "";
+        patientsDb.forEach(p => {
+        const item = document.createElement('div');
+        item.className = "d-flex justify-content-between align-items-center bg-light p-2 rounded-3 border";
+        item.innerHTML = `
+        <div>
+        <p class="fw-bold text-dark mb-0" style="font-size: 0.75rem;">${p.fullname}</p>
+        <p class="text-secondary mb-0" style="font-size: 0.6875rem;">ID: <span class="font-monospace fw-bold text-brand-700">${p.id}</span> • Tel: ${p.phone}</p>
+        </div>
+        <button onclick="quickSelectPatient('${p.id}')" class="btn btn-sm bg-white border text-brand-700 fw-bold" style="font-size: 0.625rem;">
+        Cargar
+        </button>
+        `;
+        directoryContainer.appendChild(item);
+        });
+        }
+
+        // Mostrar Toast interactivo
+        function showToast(message, isSuccess = true) {
+        toastMessage.textContent = message;
+        toastBox.className = isSuccess
+        ? "bg-success text-white px-4 py-3 rounded-3 shadow-lg d-flex align-items-center gap-3"
+        : "bg-danger text-white px-4 py-3 rounded-3 shadow-lg d-flex align-items-center gap-3";
+
+        toast.classList.add('show-toast');
+
+        setTimeout(() => {
+        toast.classList.remove('show-toast');
+        }, 3000);
+        }
+
+        // Paso 1: Verificar existencia del paciente
+        function verifyPatient() {
+        const idToSearch = searchInput.value.trim();
+        if (!idToSearch) {
+        showToast("Por favor, introduce un ID de paciente válido.", false);
+        return;
+        }
+
+        tempVerificationId = idToSearch;
+        const patient = patientsDb.find(p => p.id === idToSearch);
+
+        // Transicionar hacia el formulario de reserva
+        stepVerification.classList.add('hidden');
+        stepBooking.classList.remove('hidden');
+
+        if (patient) {
+        // Paciente existe
+        currentActivePatient = patient;
+        loadedPatientName.textContent = patient.fullname;
+        loadedPatientId.textContent = `Paciente Identificado - ID: ${patient.id}`;
+
+        newPatientFields.classList.add('hidden');
+        appointmentDetailsBlock.classList.remove('opacity-40-disabled');
+        showToast(`Expediente de ${patient.fullname} cargado con éxito.`);
+        } else {
+        // Paciente NO existe
+        currentActivePatient = null;
+        loadedPatientName.textContent = "Paciente No Registrado";
+        loadedPatientId.textContent = `Crear expediente para el ID: ${idToSearch}`;
+
+        // Vaciar campos de registro
+        document.getElementById('reg-fullname').value = "";
+        document.getElementById('reg-email').value = "";
+        document.getElementById('reg-phone').value = "";
+
+        newPatientFields.classList.remove('hidden');
+        appointmentDetailsBlock.classList.add('opacity-40-disabled');
+        showToast("El ID no existe en el sistema. Registre al paciente.", false);
+        }
+        }
+
+        // Atajo rápido para la simulación
+        window.quickSelectPatient = function(id) {
+        navigateTo('reservas');
+        searchInput.value = id;
+        verifyPatient();
+        }
+
+        // Registrar expediente de paciente y habilitar paso 2
+        function registerAndProceed() {
+        const fullname = document.getElementById('reg-fullname').value.trim();
+        const email = document.getElementById('reg-email').value.trim();
+        const phone = document.getElementById('reg-phone').value.trim();
+
+        if (!fullname || !email || !phone) {
+        showToast("Todos los campos del nuevo paciente son obligatorios.", false);
+        return;
+        }
+
+        // Crear y guardar en la "Base de Datos" del cliente en memoria
+        const newPatient = {
+        id: tempVerificationId,
+        fullname: fullname,
+        email: email,
+        phone: phone
+        };
+
+        patientsDb.push(newPatient);
+        currentActivePatient = newPatient;
+
+        // Cambiar UI de estatus
+        loadedPatientName.textContent = newPatient.fullname;
+        loadedPatientId.textContent = `Nuevo Expediente Creado - ID: ${newPatient.id}`;
+
+        newPatientFields.classList.add('hidden');
+        appointmentDetailsBlock.classList.remove('opacity-40-disabled');
+
+        renderPatientDirectory();
+        showToast("Expediente clínico guardado de forma permanente en la sesión.");
+        }
+
+        // Cancelar y restablecer verificación
+        function resetVerificationFlow() {
+        currentActivePatient = null;
+        tempVerificationId = "";
+        searchInput.value = "";
+        stepBooking.classList.add('hidden');
+        stepVerification.classList.remove('hidden');
+        }
+
+        // Renderizado de las citas agendadas
+        function renderAppointments() {
+        // Limpiar listado previo
+        listContainer.querySelectorAll('.appointment-card').forEach(card => card.remove());
+
+        countBadge.textContent = `${appointments.length} Cita${appointments.length !== 1 ? 's' : ''}`;
+
+        if (appointments.length === 0) {
+        emptyState.classList.remove('hidden');
+        emptyState.classList.add('d-flex');
+        } else {
+        emptyState.classList.add('hidden');
+        emptyState.classList.remove('d-flex');
+
+        appointments.forEach((appt) => {
+        const card = document.createElement('div');
+        card.className = "appointment-card bg-light border p-3 rounded-4 d-flex align-items-start justify-content-between gap-3";
+        card.innerHTML = `
+        <div class="flex-grow-1">
+        <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="bg-brand-100 text-brand-800 fw-bold px-2 py-1 rounded-2" style="font-size: 0.7rem;">${appt.specialty}</span>
+        <span class="text-secondary fw-medium" style="font-size: 0.7rem;">${appt.date} • ${appt.time}</span>
+        </div>
+        <h4 class="fw-bold text-dark fs-6 mb-1">${appt.patientName}</h4>
+        <div class="text-secondary" style="font-size: 0.75rem;">
+        <p class="mb-0"><span class="fw-medium text-dark">DNI/ID:</span> ${appt.patientId}</p>
+        <p class="mb-0"><span class="fw-medium text-dark">Teléfono:</span> ${appt.phone}</p>
+        ${appt.notes ? `<p class="fst-italic mt-2 text-muted bg-white p-2 rounded-3 border">"${appt.notes}"</p>` : ''}
+        </div>
+        </div>
+        <button onclick="cancelAppointment('${appt.id}')" class="btn btn-sm text-secondary" title="Cancelar Cita">
+        <i class="bi bi-trash3"></i>
+        </button>
+        `;
+        listContainer.appendChild(card);
+        });
+        }
+        }
+
+        // Procesar agendamiento final de la cita
+        formAppointment.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        if (!currentActivePatient) {
+        showToast("Error crítico: No se ha detectado ningún paciente activo.", false);
+        return;
+        }
+
+        const apptId = 'appt-' + Date.now();
+        const newAppt = {
+        id: apptId,
+        patientId: currentActivePatient.id,
+        patientName: currentActivePatient.fullname,
+        phone: currentActivePatient.phone,
+        specialty: document.getElementById('specialty').value,
+        date: document.getElementById('date').value,
+        time: document.getElementById('time').value,
+        notes: document.getElementById('notes').value
+        };
+
+        appointments.push(newAppt);
+        renderAppointments();
+        formAppointment.reset();
+        dateInput.min = today; // Restablecer validación
+
+        // Volver de manera fluida al paso 1
+        resetVerificationFlow();
+
+        showToast("¡Cita agendada correctamente!");
+        });
+
+        // Cancelación de citas agendadas
+        window.cancelAppointment = function(id) {
+        appointments = appointments.filter(appt => appt.id !== id);
+        renderAppointments();
+        showToast("La cita médica ha sido cancelada.", false);
+        }
+
+        // Carga Inicial de la SPA
+        window.onload = function() {
+        renderPatientDirectory();
+        // Iniciar por defecto en la vista 'inicio'
+        navigateTo('inicio');
+        }
+    </script>
+</body>
