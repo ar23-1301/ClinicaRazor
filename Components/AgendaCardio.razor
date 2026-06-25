@@ -1,0 +1,16 @@
+﻿@rendermode InteractiveServer
+@inject NavigationManager NavigationManager
+
+<button @onclick="AgendarCardiologia" class="btn btn-link service-link p-0 mt-2">Agendar en Cardiología →</button>
+
+@code {
+    [Parameter]
+    public EventCallback<string> OnAgendarCardiologia { get; set; }
+
+    private async Task AgendarCardiologia()
+    {
+        await OnAgendarCardiologia.InvokeAsync("Cardiología");
+
+        NavigationManager.NavigateTo("/Citas?especialidad=Cardiología");
+    }
+}

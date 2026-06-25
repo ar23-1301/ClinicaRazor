@@ -1,5 +1,8 @@
 ﻿@page "/Citas"
-
+@inject NavigationManager NavigationManager
+@inject IJSRuntime JS
+@using Microsoft.AspNetCore.WebUtilities
+@rendermode InteractiveServer
 
 <head>
     <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -115,6 +118,7 @@
                                             <option value="Cardiología">Cardiología</option>
                                             <option value="Fisioterapia">Fisioterapia</option>
                                         </select>
+                                        
                                     </div>
                                     <div class="col-sm-6">
                                         <label class="form-label small fw-semibold text-secondary">Fecha</label>
@@ -191,3 +195,28 @@
         </div>
     </div>
 </section>
+
+
+
+
+<!-- ... todo tu HTML existente igual ... -->
+@code {
+    private string? especialidadDesdeUrl;
+
+    protected override void OnInitialized()
+    {
+        var uri = NavigationManager.ToAbsoluteUri(NavigationManager.Uri);
+        if (QueryHelpers.ParseQuery(uri.Query).TryGetValue("especialidad", out var valor))
+        {
+            especialidadDesdeUrl = valor;
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !string.IsNullOrEmpty(especialidadDesdeUrl))
+        {
+            await JS.InvokeVoidAsync("setSpecialtyValue", especialidadDesdeUrl);
+        }
+    }
+}

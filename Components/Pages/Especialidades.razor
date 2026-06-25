@@ -25,7 +25,8 @@
                     </div>
                     <h3 class="fs-5 fw-bold text-dark mb-2">Medicina General</h3>
                     <p class="small text-secondary">Diagnóstico inicial, medicina preventiva y control de patologías crónicas comunes para todas las edades.</p>
-                    <a href="/#view-reservas" class="btn btn-link service-link p-0 mt-2">Agendar en Medicina General →</a>
+                    @* <a href="/#view-reservas" class="btn btn-link service-link p-0 mt-2">Agendar en Medicina General →</a> *@
+                    <AgendaMed OnAgendarMedicinaGeneral="PlaceHolder" />
                 </div>
             </div>
 
@@ -37,7 +38,8 @@
                     </div>
                     <h3 class="fs-5 fw-bold text-dark mb-2">Pediatría</h3>
                     <p class="small text-secondary">Cuidado integral del desarrollo, vacunas y atención médica cariñosa para bebés, niños y adolescentes.</p>
-                    <a href="/#view-reservas" class="btn btn-link service-link p-0 mt-2">Agendar en Pediatría →</a>
+                    <AgendaPedia OnAgendarPediatria="PlaceHolder" />
+                    @*  <a href="/#view-reservas" class="btn btn-link service-link p-0 mt-2">Agendar en Pediatría →</a> *@
                 </div>
             </div>
 
@@ -49,7 +51,8 @@
                     </div>
                     <h3 class="fs-5 fw-bold text-dark mb-2">Cardiología</h3>
                     <p class="small text-secondary">Electrocardiogramas, ecocardiogramas y planes de prevención cardiovascular con especialistas reconocidos.</p>
-                    <a href="/#view-reservas" class="btn btn-link service-link p-0 mt-2">Agendar en Cardiología →</a>
+                    @*<a href="/#view-reservas" class="btn btn-link service-link p-0 mt-2">Agendar en Cardiología →</a>*@
+                    <AgendaCardio OnAgendarCardiologia="PlaceHolder"/>
                 </div>
             </div>
 
@@ -61,9 +64,14 @@
                     </div>
                     <h3 class="fs-5 fw-bold text-dark mb-2">Fisioterapia</h3>
                     <p class="small text-secondary">Rehabilitación integral postoperatoria, lesiones deportivas y dolores musculares crónicos.</p>
-                    <a href="/#view-reservas" class="btn btn-link service-link p-0 mt-2">Agendar en Fisioterapia →</a>
+                    <AgendaFisio OnAgendarFisioterapia="PlaceHolder"/>
+                    @* <button @onclick="AgendarFisioterapia" class="btn btn-link service-link p-0 mt-2">Agendar en Fisioterapia →</button> *@
                 </div>
             </div>
         </div>
     </div>
 </section>
+
+@code {
+    private async Task PlaceHolder(string fisio) { }
+}

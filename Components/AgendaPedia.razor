@@ -1,0 +1,16 @@
+﻿@rendermode InteractiveServer
+@inject NavigationManager NavigationManager
+
+<button @onclick="AgendarPediatria" class="btn btn-link service-link p-0 mt-2">Agendar en Pediatría →</button>
+
+@code {
+    [Parameter]
+    public EventCallback<string> OnAgendarPediatria { get; set; }
+
+    private async Task AgendarPediatria()
+    {
+        await OnAgendarPediatria.InvokeAsync("Pediatría");
+
+        NavigationManager.NavigateTo("/Citas?especialidad=Pediatría");
+    }
+}

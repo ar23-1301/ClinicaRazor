@@ -1,0 +1,23 @@
+﻿@rendermode InteractiveServer
+@inject NavigationManager NavigationManager
+
+<button @onclick="AgendarFisioterapia" class="btn btn-link service-link p-0 mt-2" >Agendar en Fisioterapia →</button>
+
+
+@code {
+    [Parameter]
+    public EventCallback<string> OnAgendarFisioterapia { get; set; }
+
+    private async Task AgendarFisioterapia()
+    {
+        await OnAgendarFisioterapia.InvokeAsync("Fisioterapia");
+
+        NavigationManager.NavigateTo("/Citas?especialidad=Fisioterapia"); 
+    }
+    @* Como funciona ahora: Se pone el valor de fisioterapia en la URL y el formulario lo lee 
+    
+    Que queda pendiente?
+    Ahora lo unico que falta es hacer que la pagina de citas lea la url y lo aplique al formulario, despues de ahi todo bien.
+    *@
+
+}

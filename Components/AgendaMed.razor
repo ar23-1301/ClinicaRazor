@@ -1,0 +1,16 @@
+﻿@rendermode InteractiveServer
+@inject NavigationManager NavigationManager
+
+<button @onclick="AgendarMedicinaGeneral" class="btn btn-link service-link p-0 mt-2">Agendar en Medicina General →</button>
+
+@code {
+    [Parameter]
+    public EventCallback<string> OnAgendarMedicinaGeneral { get; set; }
+
+    private async Task AgendarMedicinaGeneral()
+    {
+        await OnAgendarMedicinaGeneral.InvokeAsync("Medicina General");
+
+        NavigationManager.NavigateTo("/Citas?especialidad=Medicina General");
+    }
+}
